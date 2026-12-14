@@ -1,0 +1,29 @@
+live="polite"></div><details class="compat-all"><summary>Ver o quadro completo das 36 combinações</summary><p>O mesmo palpite editorial aplicado a cada par de combinações; serve para explorar ideias, não para classificar pessoas.</p><div id="compatibility-matrix" class="compat-matrix"></div></details></section><div class="actions"><button id="copy" class="primary">Copiar minha lista</button><button id="restart" class="secondary">Refazer quiz</button></div><p id="toast" class="toast" role="status"></p><p id="result-save-status" class="account-status" role="status" aria-live="polite"></p><button type="button" id="retry-save" class="secondary" hidden>Tentar salvar novamente</button><button type="button" id="go-account" class="text-btn" hidden>Entrar para salvar meus resultados</button><textarea id="copy-area" class="copy-area" readonly aria-label="Seu resultado para copiar manualmente"></textarea></section>
+<footer class="footer">Feito para você se descobrir, com calma. <strong>✳ @atlasgoat</strong></footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+// Substitua pelos dados públicos do projeto Supabase. Nunca use service_role aqui.
+const SUPABASE_URL='https://lsdrkqyzlgmxdycvylvn.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_yITSGyTqH4Y-DeqnGghNkg_0DuvfHz9';
+const supabaseReady=!!(window.supabase&&SUPABASE_URL!=='SUPABASE_URL_PLACEHOLDER'&&SUPABASE_ANON_KEY!=='SUPABASE_ANON_KEY_PLACEHOLDER');
+const supabaseClient=supabaseReady?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let activeUser=null,pendingResult=null,authRevision=0,historyRevision=0;const savedSignatures=new Set(),savingSignatures=new Map();
+// Cada frase usa escala de concordância de 1 a 5. As dimensões são calculadas separadamente.
+const sections=[
+ {name:'Jeito de ser',items:[
+ ['Sinto energia ao conhecer pessoas novas.','mE',1],['Preciso de tempo sozinho para recuperar minha energia.','mE',-1],['Costumo confiar mais em fatos e experiências concretas.','mS',1],['Gosto mais de explorar ideias abstratas do que detalhes concretos.','mS',-1],['Ao decidir, priorizo a consistência lógica mesmo quando a conversa é desconfortável.','mT',1],['Na hora de decidir, considero meus valores pessoais antes de tudo.','mT',-1],['Prefiro definir meus planos com antecedência.','mJ',1],['Prefiro manter minhas opções abertas a seguir um plano fechado.','mJ',-1]]},
+ {name:'Motivações',items:[
+ ['Sinto uma necessidade forte de corrigir o que considero errado.','e1',1],['Cobro de mim mesmo agir da maneira certa.','e1',1],['Fico incomodado quando não consigo melhorar algo que fiz.','e1',1],
+ ['Gosto de me sentir importante por ajudar quem amo.','e2',1],['Tenho receio de não ser querido pelas pessoas próximas.','e2',1],['Costumo perceber o que as pessoas precisam e oferecer apoio.','e2',1],
+ ['Busco conquistas que mostrem que sou capaz.','e3',1],['Ser reconhecido pelo que faço é importante para mim.','e3',1],['Tenho medo de não corresponder às expectativas de sucesso.','e3',1],
+ ['Quero ser fiel ao que me torna único.','e4',1],['Às vezes sinto que falta algo essencial em mim.','e4',1],['Procuro entender minha identidade e meus sentimentos profundos.','e4',1],
+ ['Preciso compreender bem um assunto antes de me envolver.','e5',1],['Preservar meu tempo e minha energia é muito importante.','e5',1],['Tenho receio de não ter conhecimento suficiente para lidar com a vida.','e5',1],
+ ['Costumo pensar nos riscos antes de confiar numa situação.','e6',1],['Segurança e pessoas confiáveis são muito importantes para mim.','e6',1],['Quando estou em dúvida, procuro sinais de que estou fazendo a escolha certa.','e6',1],
+ ['Gosto de imaginar experiências novas e possibilidades divertidas.','e7',1],['Tenho dificuldade em ficar muito tempo preso a uma situação desagradável.','e7',1],['Prezo minha liberdade para explorar o que a vida oferece.','e7',1],
+ ['Defendo meus limites com firmeza quando me sinto ameaçado.','e8',1],['Não gosto de depender dos outros para me proteger.','e8',1],['Quando vejo uma injustiça, sinto vontade de intervir diretamente.','e8',1],
+ ['Tento preservar minha paz quando há tensão ao meu redor.','e9',1],['Às vezes deixo meus desejos de lado para evitar conflito.','e9',1],['Gosto de manter harmonia e estabilidade nas minhas relações.','e9',1]]},
+ {name:'Instintos',items:[
+ ['No dia a dia, presto atenção ao meu conforto, saúde e recursos.','isp',1],['Para me sentir bem, procuro garantir uma base segura e estável.','isp',1],['Penso no meu lugar nos grupos e nas comunidades das quais participo.','iso',1],['Entender como me conectar e contribuir em grupo importa para mim.','iso',1],['Busco conexões individuais que sejam intensas e envolventes.','isx',1],['Sou atraído por encontros ou interesses que despertam uma forte conexão.','isx',1]]},
+ {name:'Cinco grandes traços',items:[
+ ['Gosto de iniciar conversas com pessoas que não conheço.','bS',1],['Costumo ficar mais reservado em situaçõ

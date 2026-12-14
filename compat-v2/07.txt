@@ -1,0 +1,29 @@
+rsos suficientes.','isp',1],['Ter uma rotina previsível me ajuda a cuidar das minhas necessidades.','isp',1],['Sinto vontade de participar quando vejo que um grupo precisa de colaboração.','iso',1],['Fico atento a como decisões de um grupo afetam as pessoas envolvidas.','iso',1],['Gosto de conversas individuais que criam uma conexão intensa e sincera.','isx',1],['Quando algo ou alguém me interessa de verdade, costumo me envolver com muita energia.','isx',1]],
+ 'Cinco grandes traços':[
+ ['Sinto-me animado em ambientes cheios de gente.','bS',1],['Prefiro ficar mais quieto durante encontros em grupo.','bS',-1],['Tenho dificuldade em parar de pensar em coisas que me preocupam.','bL',1],['Depois de uma contrariedade, geralmente me acalmo rápido.','bL',-1],['Presto atenção aos detalhes para terminar bem minhas tarefas.','bO',1],['Esqueço compromissos ou itens que deveria levar com frequência.','bO',-1],['Tenho paciência para ouvir perspectivas diferentes das minhas.','bA',1],['Em discussões, costumo ignorar como minhas palavras afetam os outros.','bA',-1],['Fico curioso para experimentar formas diferentes de fazer as coisas.','bI',1],['Evito mudar meus hábitos mesmo quando existe uma alternativa interessante.','bI',-1]],
+ 'Seu jeito de lidar':[
+ ['Consigo afirmar minhas prioridades mesmo quando outros discordam.','pV',1],['Consigo aceitar que outras pessoas façam escolhas diferentes das minhas.','pV',1],['Sinto prazer em comparar explicações para entender qual faz mais sentido.','pL',1],['Consigo rever minha opinião quando recebo bons argumentos.','pL',1],['Consigo conversar sobre o que sinto sem precisar esconder tudo.','pE',1],['Sinto-me confortável ao demonstrar alegria ou tristeza perto de alguém confiável.','pE',1],['Sei identificar quando preciso descansar ou mudar algo no meu ambiente.','pF',1],['Tenho facilidade para cuidar de detalhes práticos que afetam meu bem-estar.','pF',1]],
+ 'Como você percebe':[
+ ['Em ambientes sociais, costumo expressar minhas impressões em voz alta.','sE',1],['Preciso de um tempo sozinho depois de muita interação social.','sE',-1],['Reparo primeiro em detalhes observáveis do ambiente.','sS',1],['Associo situações atuais a possibilidades que ainda não aconteceram.','sS',-1],['Ao avaliar uma ideia, procuro princípios e critérios consistentes.','sT',1],['Ao avaliar uma situação, noto como ela afeta as relações entre as pessoas.','sT',-1],['Gosto de estabelecer uma ordem para as coisas antes de começar.','sJ',1],['Prefiro ajustar meu caminho conforme a situação muda.','sJ',-1]]
+};
+sections.forEach(section=>section.items.push(...(extra[section.name]||[])));
+const allQuestions=sections.flatMap(section=>section.items.map(([text,key,dir])=>({text,key,dir,section:section.name})));
+const modes=[
+ {id:'full',title:'Quiz completo',prefix:['m','e','i','b','p','s'],rows:null},
+ {id:'mbti',title:'MBTI',prefix:['m'],rows:['MBTI']},
+ {id:'enneagram',title:'Eneagrama',prefix:['e'],rows:['Eneagrama']},
+ {id:'instinct',title:'Instintos',prefix:['i'],rows:['Instinctual stack']},
+ {id:'tritype',title:'Tritype',prefix:['e'],rows:['Tritype']},
+ {id:'trifix',title:'Trifix',prefix:['e'],rows:['Trifix']},
+ {id:'subtypes',title:'Subtipos',prefix:['e','i'],rows:['Subtypes']},
+ {id:'socionics',title:'Socionics',prefix:['s'],rows:['Socionics']},
+ {id:'bigfive',title:'Big Five',prefix:['b'],rows:['Big Five · SLOAN']},
+ {id:'psychosophy',title:'Psychosophy',prefix:['p'],rows:['Psychosophy']}
+];
+let mode=modes[0];let questions=allQuestions;
+const labels=['Discordo totalmente','Discordo um pouco','Nem concordo nem discordo','Concordo um pouco','Concordo totalmente'];
+let answers=Array(questions.length).fill(null),index=0,resultText='';
+let rememberedCompatStack='';
+const $=id=>document.getElementById(id); const save=()=>{};
+function show(id){document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===id));window.scrollTo({top:0,behavior:'smooth'})}
+function render(){let q=questions[index],pct=Math.round((index/questions.length)*100);$('section-name').textContent=mode.title+' · '+q.section;$('counter').textContent=`Pergunta ${index+1} de ${questions.length}`;$('percent').textContent=`${pct}%`;$('progress').setAttribute('aria-valuenow',pct);$('fill').style.width=pct+'%';$('question-label').textContent=`${q.section} · ${String(index+1).padStart(2,'0')}`;$('question').textContent=q.text;$('options').innerHTML='';labels.forEach((label,i)=>{let b=document.createElement('button');b.type='button';b.className='option'+(answers[index]===i+1?' selected':'');b.setAttribute('role','radio');b.setAttribute('aria-checked',answers[index]===i+1?'true':'false');b.innerHTML='<span class="circle" aria-hidden="true"></span><span class="option-text"></span>';b.querySelector('.option-text').textContent=label;b.addEventListener('click',()=>{answers[index]=i+1;save();render()});$('options').appendChild(b)});$('next').disabled=answers[index]===null;$('next').textContent=index===questions.length-1?'Ver meu resultado 

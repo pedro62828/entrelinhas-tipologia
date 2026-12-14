@@ -1,0 +1,3 @@
+ista abaixo.'}area.remove();if($('toast').textContent.startsWith('Não foi possível')){const manual=$('copy-area');manual.value=resultText;manual.style.display='block';manual.focus();manual.select()}}});
+</script>
+</body></html>

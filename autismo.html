@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0a1b">
+  <meta name="description" content="Um exercício privado de autorreflexão sobre diferentes experiências, sem pontuação ou diagnóstico.">
+  <title>Autismo — Entrelinhas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="autismo.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Entrelinhas — página inicial"><b aria-hidden="true">✳</b> ENTRELINHAS</a>
+    <a class="back-link" href="index.html">Voltar ao início</a>
+  </header>
+
+  <main id="conteudo">
+    <section class="intro" id="inicio" aria-labelledby="titulo">
+      <p class="eyebrow">Autorreflexão · sem pontuação</p>
+      <h1 id="titulo">Um espaço para pensar</h1>
+      <p class="lead">Este exercício reúne perguntas sobre experiências que algumas pessoas autistas relatam. Elas também podem fazer parte da vida de pessoas não autistas, e cada pessoa é diferente.</p>
+      <div class="notice">
+        <strong>Importante:</strong> isto não é uma triagem validada nem um diagnóstico. Não calcula probabilidade ou risco, e não confirma nem exclui autismo. Não substitui uma conversa ou avaliação com profissional de saúde.
+      </div>
+      <p class="privacy"><strong>Privacidade:</strong> suas respostas ficam apenas na memória desta página enquanto ela estiver aberta. Esta página não registra, transmite ou salva respostas; não usa conta, banco de dados, URL, área de transferência, armazenamento do navegador, analytics ou serviços externos. Fechar ou recarregar a página apaga o que você respondeu.</p>
+      <p class="small-note">Responda pensando nas suas experiências ao longo do tempo, não só em um dia específico. Não há resposta certa, e você pode escolher “Não sei dizer” ou “Prefiro não responder” em qualquer pergunta.</p>
+      <div class="button-row">
+        <button class="button primary" id="start-button" type="button">Começar</button>
+        <span class="small-note">12 perguntas · você pode parar quando quiser</span>
+      </div>
+    </section>
+
+    <section class="quiz" id="quiz" aria-labelledby="question-title" hidden>
+      <div class="progress-head">
+        <span>Suas reflexões</span>
+        <span id="step-label">Pergunta 1 de 12</span>
+      </div>
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-hint">Você pode voltar e alterar uma resposta antes de ver o resumo.</p>
+      <div class="question-card">
+        <p class="question-number" id="question-number">Pergunta 1</p>
+        <h2 class="question-prompt" id="question-title" tabindex="-1"></h2>
+        <p class="question-context" id="question-context"></p>
+        <fieldset>
+          <legend>Qual opção descreve melhor sua experiência?</legend>
+          <div class="choices" id="choices"></div>
+        </fieldset>
+        <div class="nav">
+          <button class="button secondary" id="previous-button" type="button">Anterior</button>
+          <div class="nav-right">
+            <button class="text-button" id="exit-button" type="button">Sair</button>
+            <button class="button primary" id="next-button" type="button" disabled>Próxima</button>
+          </div>
+        </div>
+      </div>
+      <p class="small-note" aria-live="polite" id="quiz-status"></p>
+    </section>
+
+    <section class="summary" id="summary" aria-labelledby="summary-title" hidden>
+      <div class="summary-head">
+        <p class="eyebrow">Suas respostas, organizadas por tema</p>
+        <h1 id="summary-title" tabindex="-1">Resumo descritivo</h1>
+        <p>Este resumo apenas reúne o que você selecionou. Não interpreta suas respostas nem compara você com outras pessoas.</p>
+      </div>
+      <div id="summary-content"></div>
+      <div class="closing-note">
+        <strong>O que este resumo não diz:</strong> ele não determina se você é ou não autista. Nenhuma resposta isolada — nem este conjunto — confirma ou descarta autismo. Se isso fizer sentido para você, pode conversar com um profissional de saúde ou procurar orientação na UBS. Você decide se e quando quer fazer isso.
+      </div>
+      <div class="button-row">
+        <button class="button secondary" id="edit-button" type="button">Rever respostas</button>
+        <button class="button primary" id="clear-button" type="button">Apagar respostas e sair</button>
+      </div>
+      <p class="small-note">Ao sair, suas respostas são removidas da memória da página. Recarregar ou fechar esta aba também as apaga.</p>
+    </section>
+
+    <footer><p>Entrelinhas · um exercício de reflexão pessoal, não um instrumento clínico.</p></footer>
+  </main>
+
+  <script src="autismo.js" defer></script>
+</body>
+</html>

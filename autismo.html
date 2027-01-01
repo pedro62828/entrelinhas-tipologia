@@ -18,14 +18,14 @@
 
   <main id="conteudo">
     <section class="intro" id="inicio" aria-labelledby="titulo">
-      <p class="eyebrow">Autorreflexão · sem pontuação</p>
-      <h1 id="titulo">Um espaço para pensar</h1>
-      <p class="lead">Este exercício reúne perguntas sobre experiências que algumas pessoas autistas relatam. Elas também podem fazer parte da vida de pessoas não autistas, e cada pessoa é diferente.</p>
+      <p class="eyebrow">Autorreflexão</p>
+      <h1 id="titulo">Pensando sobre o autismo</h1>
+      <p class="lead">Responda às perguntas pensando nas suas experiências ao longo do tempo.</p>
       <div class="notice">
-        <strong>Importante:</strong> isto não é uma triagem validada nem um diagnóstico. Não calcula probabilidade ou risco, e não confirma nem exclui autismo. Não substitui uma conversa ou avaliação com profissional de saúde.
+        <strong>Importante:</strong> este exercício não é uma triagem validada e não pode confirmar nem descartar autismo.
       </div>
-      <p class="privacy"><strong>Privacidade:</strong> suas respostas ficam apenas na memória desta página enquanto ela estiver aberta. Esta página não registra, transmite ou salva respostas; não usa conta, banco de dados, URL, área de transferência, armazenamento do navegador, analytics ou serviços externos. Fechar ou recarregar a página apaga o que você respondeu.</p>
-      <p class="small-note">Responda pensando nas suas experiências ao longo do tempo, não só em um dia específico. Não há resposta certa, e você pode escolher “Não sei dizer” ou “Prefiro não responder” em qualquer pergunta.</p>
+      <p class="privacy"><strong>Privacidade:</strong> suas respostas não são enviadas nem salvas. Fechar ou recarregar a página apaga as respostas.</p>
+      <p class="small-note">Você pode escolher “Não sei dizer” ou “Prefiro não responder”.</p>
       <div class="button-row">
         <button class="button primary" id="start-button" type="button">Começar</button>
         <span class="small-note">12 perguntas · você pode parar quando quiser</span>
@@ -62,14 +62,16 @@
 
     <section class="summary" id="summary" aria-labelledby="summary-title" hidden>
       <div class="summary-head">
-        <p class="eyebrow">Suas respostas, organizadas por tema</p>
-        <h1 id="summary-title" tabindex="-1">Resumo descritivo</h1>
-        <p>Este resumo apenas reúne o que você selecionou. Não interpreta suas respostas nem compara você com outras pessoas.</p>
+        <p class="eyebrow">Exercício concluído</p>
+        <h1 id="summary-title" tabindex="-1">Resultado</h1>
       </div>
-      <div id="summary-content"></div>
       <div class="closing-note">
-        <strong>Importante:</strong> isso é apenas um exercício de reflexão, não um diagnóstico nem uma triagem validada. As respostas não confirmam nem descartam autismo. Se você se identificou com as perguntas ou tem dúvidas, procure orientação de um profissional de saúde ou de uma UBS.
+        Este quiz não confirma nem descarta autismo. Se você tem dúvidas ou se identificou com as perguntas, converse com um profissional de saúde ou procure uma UBS.
       </div>
+      <details class="summary-group">
+        <summary>Ver minhas respostas</summary>
+        <div id="summary-content"></div>
+      </details>
       <div class="button-row">
         <button class="button secondary" id="edit-button" type="button">Rever respostas</button>
         <button class="button primary" id="clear-button" type="button">Apagar respostas e sair</button>
